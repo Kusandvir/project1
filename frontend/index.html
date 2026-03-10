@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מרתונים אקדמיים</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="flex items-center justify-between w-full max-w-7xl mx-auto">
+      <a href="index.html" class="flex items-center gap-2 font-extrabold text-xl text-indigo-700 no-underline">
+        <i data-lucide="zap" class="w-6 h-6 text-orange-500"></i>
+        מרתונים אקדמיים
+      </a>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-indigo-700 transition-colors">דף הבית</a>
+        <a href="dashboard.html" class="text-sm font-medium text-slate-600 hover:text-indigo-700 transition-colors">אזור אישי</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">סינון</p>
+    <div class="space-y-2 mb-6">
+      <p class="text-sm font-semibold text-slate-700 mb-2">פורמט</p>
+      <button data-filter="all" class="filter-btn active-filter w-full text-right">הכל</button>
+      <button data-filter="zoom" class="filter-btn w-full text-right">
+        <span class="flex items-center gap-2"><i data-lucide="video" class="w-3.5 h-3.5"></i>זום</span>
+      </button>
+      <button data-filter="physical" class="filter-btn w-full text-right">
+        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>פיזי</span>
+      </button>
+    </div>
+    <hr class="border-slate-200 mb-4" />
+    <div>
+      <p class="text-sm font-semibold text-slate-700 mb-3">מחיר עד (₪)</p>
+      <input type="range" id="price-filter" min="0" max="1000" step="50" value="1000"
+        class="w-full accent-indigo-600" />
+      <p class="text-sm text-slate-500 mt-1">עד <span id="price-display">1000</span>₪</p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-with-sidebar flex flex-col flex-1">
+
+    <!-- Hero -->
+    <section class="hero-gradient text-white py-16 px-6 text-center">
+      <div class="max-w-2xl mx-auto">
+        <span class="inline-block bg-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4 border border-white/20">
+          הדרך החכמה להצליח בבחינות
+        </span>
+        <h1 class="text-4xl font-black mb-3 leading-tight">גבש את הידע שלך<br/>במרתון אחד</h1>
+        <p class="text-white/75 text-lg mb-8">הכנה מקיפה לבחינות עם המרצים הטובים ביותר</p>
+        <div class="search-box">
+          <span class="search-icon"><i data-lucide="search" class="w-5 h-5"></i></span>
+          <input type="text" id="search-input" placeholder="חפש מרתון, מרצה..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile filters -->
+    <section class="mobile-filters px-4 py-3 gap-2 overflow-x-auto bg-white border-b border-slate-200">
+      <button data-filter="all" class="filter-btn active-filter whitespace-nowrap">הכל</button>
+      <button data-filter="zoom" class="filter-btn whitespace-nowrap">זום</button>
+      <button data-filter="physical" class="filter-btn whitespace-nowrap">פיזי</button>
+    </section>
+
+    <!-- Grid -->
+    <main class="max-w-5xl mx-auto px-4 py-10 w-full flex-1">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="section-title">מרתונים קרובים</h2>
+        <p id="results-count" class="text-sm text-slate-400"></p>
+      </div>
+      <div id="marathon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards injected by main.js -->
+      </div>
+      <div id="empty-state" class="hidden text-center py-20">
+        <i data-lucide="search-x" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+        <p class="text-slate-400 text-lg font-medium">לא נמצאו מרתונים תואמים</p>
+        <p class="text-slate-300 text-sm mt-1">נסה לשנות את הסינון או החיפוש</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2 font-bold text-white">
+          <i data-lucide="zap" class="w-4 h-4 text-orange-400"></i>
+          מרתונים אקדמיים
+        </div>
+        <p>© 2026 מרתונים אקדמיים | כל הזכויות שמורות</p>
+        <a href="dashboard.html" class="text-slate-400 hover:text-white transition-colors text-sm">אזור אישי</a>
+      </div>
+    </footer>
+
+  </div><!-- end main-with-sidebar -->
+</div><!-- end page-wrapper -->
+
+<div id="toast-container"></div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

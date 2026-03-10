@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לוח בקרה — מרתונים אקדמיים</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <div class="flex min-h-screen">
+
+    <!-- Admin Sidebar -->
+    <aside class="w-56 bg-slate-800 flex flex-col flex-shrink-0 fixed top-0 bottom-0 right-0 z-40">
+      <div class="px-5 py-5 border-b border-slate-700">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <i data-lucide="zap" class="w-4 h-4 text-white"></i>
+          </div>
+          <div>
+            <p class="text-white font-bold text-sm leading-tight">מרתונים</p>
+            <p class="text-slate-400 text-xs">לוח בקרה</p>
+          </div>
+        </div>
+      </div>
+      <nav class="flex-1 px-3 py-4 space-y-1">
+        <button data-tab="marathons" class="admin-nav-item active">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> מרתונים
+        </button>
+        <button data-tab="registrations" class="admin-nav-item">
+          <i data-lucide="users" class="w-4 h-4"></i> רישומים
+        </button>
+      </nav>
+      <div class="px-3 py-4 border-t border-slate-700">
+        <button id="logout-btn" class="admin-nav-item text-red-400 hover:text-red-300 hover:bg-red-900/20 w-full">
+          <i data-lucide="log-out" class="w-4 h-4"></i> יציאה
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 mr-56 flex flex-col">
+
+      <!-- Top bar -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+        <div>
+          <h1 id="page-title" class="text-lg font-bold text-slate-800">ניהול מרתונים</h1>
+          <p class="text-xs text-slate-400">לוח הבקרה של מרתונים אקדמיים</p>
+        </div>
+        <button id="add-marathon-btn" class="btn-secondary text-sm px-4 py-2 flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-4 h-4"></i> הוסף מרתון
+        </button>
+      </header>
+
+      <main class="flex-1 p-6">
+
+        <!-- Marathons Tab -->
+        <div id="tab-marathons">
+          <div id="marathons-list" class="space-y-3">
+            <!-- Injected by admin.js -->
+          </div>
+        </div>
+
+        <!-- Registrations Tab -->
+        <div id="tab-registrations" class="hidden">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 mb-5">
+            <label class="block text-sm font-semibold text-slate-700 mb-2">בחר מרתון</label>
+            <select id="marathon-select" class="form-input max-w-sm">
+              <option value="">-- בחר מרתון --</option>
+            </select>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div id="registrations-table-wrapper" class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-slate-50">
+                  <tr class="text-right">
+                    <th class="p-4 font-semibold text-slate-500 text-xs uppercase tracking-wider">שם</th>
+                    <th class="p-4 font-semibold text-slate-500 text-xs uppercase tracking-wider">אימייל</th>
+                    <th class="p-4 font-semibold text-slate-500 text-xs uppercase tracking-wider">טלפון</th>
+                    <th class="p-4 font-semibold text-slate-500 text-xs uppercase tracking-wider">סטטוס</th>
+                    <th class="p-4 font-semibold text-slate-500 text-xs uppercase tracking-wider">המתנה</th>
+                    <th class="p-4 font-semibold text-slate-500 text-xs uppercase tracking-wider">פעולות</th>
+                  </tr>
+                </thead>
+                <tbody id="registrations-tbody">
+                  <tr><td colspan="6" class="p-6 text-center text-slate-400 text-sm">בחר מרתון מהרשימה למעלה</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Marathon Modal -->
+  <div id="marathon-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="px-7 py-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-800">הוסף מרתון</h3>
+        <button id="modal-cancel-btn" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="marathon-form" novalidate class="p-7">
+        <input type="hidden" id="marathon-id" />
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">כותרת</label>
+            <input type="text" id="f-title" class="form-input" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">שם מרצה</label>
+            <input type="text" id="f-lecturer" class="form-input" required />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">תאריך</label>
+              <input type="date" id="f-date" class="form-input" required />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">שעה</label>
+              <input type="time" id="f-time" class="form-input" required />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">מחיר (₪)</label>
+            <input type="number" id="f-price" class="form-input" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">פורמט</label>
+            <select id="f-format" class="form-input">
+              <option value="zoom">זום</option>
+              <option value="physical">פיזי</option>
+            </select>
+          </div>
+          <div id="f-location-wrapper">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">מיקום</label>
+            <input type="text" id="f-location" class="form-input" />
+          </div>
+          <div id="f-zoom-wrapper" class="hidden">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">קישור זום</label>
+            <input type="url" id="f-zoom-link" class="form-input" />
+          </div>
+          <div id="f-capacity-wrapper">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">קיבולת מקסימלית</label>
+            <input type="number" id="f-capacity" class="form-input" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">
+              קישור וידאו (YouTube / Vimeo)
+              <span class="text-slate-400 font-normal text-xs mr-1">— נראה לסטודנטים לאחר אישור תשלום</span>
+            </label>
+            <input type="url" id="f-video-url" class="form-input" placeholder="https://youtube.com/watch?v=..." />
+          </div>
+        </div>
+        <p id="modal-error" class="text-red-500 text-sm mt-3 hidden bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+        <div class="flex gap-3 mt-6">
+          <button type="submit" class="btn-secondary flex-1 py-2.5">שמור</button>
+          <button type="button" id="modal-cancel-btn-2" class="btn-outline flex-1 py-2.5">ביטול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/admin.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

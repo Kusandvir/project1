@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אזור אישי — מרתונים אקדמיים</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="flex items-center justify-between w-full max-w-7xl mx-auto">
+      <a href="index.html" class="flex items-center gap-2 font-extrabold text-xl text-indigo-700 no-underline">
+        <i data-lucide="zap" class="w-6 h-6 text-orange-500"></i>
+        מרתונים אקדמיים
+      </a>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-indigo-700 transition-colors">דף הבית</a>
+        <a href="dashboard.html" class="text-sm font-bold text-indigo-700">אזור אישי</a>
+      </div>
+    </div>
+  </nav>
+
+  <div style="padding-top: 64px;" class="flex-1">
+
+    <!-- Hero strip -->
+    <div class="hero-gradient text-white py-10 px-6 text-center">
+      <div class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3 border border-white/20">
+        <i data-lucide="user-circle" class="w-7 h-7"></i>
+      </div>
+      <h1 class="text-2xl font-black mb-1">האזור האישי שלך</h1>
+      <p class="text-white/70 text-sm">הזן את האימייל שלך כדי לצפות בהרשמות ובחומרי לימוד</p>
+    </div>
+
+    <main class="max-w-2xl mx-auto px-4 py-8">
+
+      <!-- Email lookup form -->
+      <div id="lookup-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 mb-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">חיפוש הרשמות לפי אימייל</h2>
+        <form id="lookup-form" novalidate>
+          <div class="flex gap-3">
+            <input type="email" id="lookup-email" class="form-input flex-1" placeholder="האימייל שהשתמשת בהרשמה" required />
+            <button type="submit" class="btn-secondary px-5 whitespace-nowrap">חפש</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results -->
+      <div id="results-section" class="hidden">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="section-title text-lg">ההרשמות שלך</h2>
+          <button id="reset-btn" class="text-sm text-slate-400 hover:text-slate-600 flex items-center gap-1">
+            <i data-lucide="x" class="w-4 h-4"></i> חיפוש חדש
+          </button>
+        </div>
+        <div id="registrations-list" class="space-y-4"></div>
+      </div>
+
+      <!-- No results -->
+      <div id="no-results" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-10 text-center">
+        <i data-lucide="inbox" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <p class="text-slate-500 font-medium">לא נמצאו הרשמות לאימייל זה</p>
+        <p class="text-slate-400 text-sm mt-1">ודא שהאימייל זהה לזה שהשתמשת בהרשמה</p>
+        <a href="index.html" class="btn-secondary inline-block mt-5 text-sm px-5 py-2">לדף המרתונים</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <div class="max-w-5xl mx-auto text-center">
+      <p>© 2026 מרתונים אקדמיים | כל הזכויות שמורות</p>
+    </div>
+  </footer>
+
+</div>
+<div id="toast-container"></div>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
